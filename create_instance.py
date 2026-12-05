@@ -76,7 +76,7 @@ def main():
         # Exit 1 so GitHub sends a failure notification email — the instance IS ready
         sys.exit(1)
     except oci.exceptions.ServiceError as e:
-        if "Out of capacity" in str(e.message):
+        if "capacity" in str(e.message).lower():
             print(f"Out of capacity — will retry next run.")
             sys.exit(0)
         print(f"Unexpected OCI error {e.status}: {e.message}")
