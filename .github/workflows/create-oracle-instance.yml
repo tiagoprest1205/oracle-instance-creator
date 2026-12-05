@@ -1,0 +1,30 @@
+name: Oracle Cloud - Criar Instância ARM
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'  # Tenta a cada 20 minutos
+  workflow_dispatch:         # Permite rodar manualmente
+
+jobs:
+  create-instance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar OCI SDK
+        run: pip install oci
+
+      - name: Tentar criar instância
+        env:
+          OCI_USER_OCID: ${{ secrets.OCI_USER_OCID }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_TENANCY_OCID: ${{ secrets.OCI_TENANCY_OCID }}
+          OCI_REGION: ${{ secrets.OCI_REGION }}
+          OCI_PRIVATE_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+          OCI_SSH_PUBLIC_KEY: ${{ secrets.OCI_SSH_PUBLIC_KEY }}
+          OCI_SUBNET_OCID: ${{ secrets.OCI_SUBNET_OCID }}
+        run: python create_instance.py
